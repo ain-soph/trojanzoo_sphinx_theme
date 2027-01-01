@@ -108,4 +108,42 @@ By default, the navigation will "stick" to the screen as you scroll. However if 
 is vertically too large, it will revert to static positioning. To disable the sticky nav
 altogether change the setting in ``conf.py``.
 
+Customizing page layout
+=======================
+
+The theme exposes no options for the overall page width or for the "Shortcuts"
+(right-side) menu -- the layout sizes are hard-coded. This section collects the
+pointers from issue #19 (question by @nilsleh, answered by @ain-soph) for
+customizing both.
+
+Page width
+----------
+
+The content column is capped by the Bootstrap ``.container`` rules baked into
+``trojanzoo_sphinx_theme/static/css/theme.css``: depending on the viewport,
+``.container`` gets ``max-width: 540px``, ``720px``, ``960px`` or ``1140px`` at
+the ``576px`` / ``768px`` / ``992px`` / ``1200px`` breakpoints. This is why
+setting ``max-width`` on custom elements from your own stylesheet often appears
+to have no effect. To widen the page, override these ``.container`` rules (and,
+if needed, the widths of the left menu and article block) in a custom stylesheet
+loaded after the theme's CSS. Since most layout sizes are hard-coded, changing
+the width of the main block can shift other elements -- some unexpected side
+effects are possible, so test the result in a local build.
+
+Shortcuts menu
+--------------
+
+The "Shortcuts" items on the right are styled through the
+``sphinx-template-shortcuts-wrapper`` class in
+``trojanzoo_sphinx_theme/static/css/theme.css`` (hidden by default, floated with
+a left margin from ``min-width: 1101px`` upwards). Their visibility while
+scrolling is driven by ``js/side-menus.js``: on ``resize``/``scroll`` the script
+toggles the wrapper's ``display`` together with the
+``scrolling-fixed``/``scrolling-absolute`` classes of the right menu, hiding
+the shortcut title when the menu detaches from the page bottom. Adjust that
+logic in ``js/side-menus.js`` to keep the shortcuts on screen, then rebuild the
+bundle: ``grunt`` bundles all ``js/*.js`` files into
+``trojanzoo_sphinx_theme/static/js/theme.js`` via browserify (see
+``Gruntfile.js``).
+
 .. _hidden: http://sphinx-doc.org/markup/toctree.html
